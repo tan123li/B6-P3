@@ -32,6 +32,10 @@
         <activity
             android:name=".ui.recipes.RecipeDetailActivity"
             android:parentActivityName=".ui.MainActivity" />
+
+        <activity
+            android:name=".ui.recipes.RecipeEditActivity"
+            android:parentActivityName=".ui.MainActivity" />
     </application>
 
 </manifest>
