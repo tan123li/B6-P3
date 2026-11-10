@@ -53,4 +53,7 @@ dependencies {
 
     // WorkManager 后台任务（每日过期提醒）
     implementation("androidx.work:work-runtime-ktx:2.10.5")
+
+    // DataStore（用于记录种子菜谱版本号）
+    implementation("androidx.datastore:datastore-preferences:1.1.1")
 }

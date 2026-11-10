@@ -47,6 +47,15 @@ interface RecipeDao {
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertAll(recipes: List<Recipe>)
 
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun upsert(recipe: Recipe): Long
+
     @Query("SELECT COUNT(*) FROM recipes")
     suspend fun count(): Int
+
+    @Query("DELETE FROM recipes")
+    suspend fun deleteAll()
+
+    @Query("DELETE FROM recipes WHERE id = :id")
+    suspend fun deleteById(id: Long)
 }
