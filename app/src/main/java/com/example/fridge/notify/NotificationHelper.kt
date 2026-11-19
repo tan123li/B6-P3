@@ -18,8 +18,13 @@ object NotificationHelper {
     private const val CHANNEL_ID = "expiry_reminder"
     private const val NOTIFICATION_ID = 1001
 
+    private const val DEVICE_CHANNEL_ID = "device_alert"
+    private const val DEVICE_NOTIFICATION_ID = 1002
+
     /** App 启动时就建好通知渠道（Android 8+ 必需，重复调用无副作用） */
     fun createChannel(context: Context) {
+        val manager = context.getSystemService(NotificationManager::class.java)
+
         val channel = NotificationChannel(
             CHANNEL_ID,
             context.getString(R.string.notify_channel_name),
@@ -27,8 +32,17 @@ object NotificationHelper {
         ).apply {
             description = "食材过期 / 临期提醒"
         }
-        val manager = context.getSystemService(NotificationManager::class.java)
         manager.createNotificationChannel(channel)
+
+        // 物联网设备告警：温度过高、门未关
+        val deviceChannel = NotificationChannel(
+            DEVICE_CHANNEL_ID,
+            context.getString(R.string.device_alert_channel),
+            NotificationManager.IMPORTANCE_HIGH
+        ).apply {
+            description = "智能冰箱温度异常 / 门磁告警"
+        }
+        manager.createNotificationChannel(deviceChannel)
     }
 
     /**
@@ -71,5 +85,29 @@ object NotificationHelper {
             .build()
 
         NotificationManagerCompat.from(context).notify(NOTIFICATION_ID, notification)
+    }
+
+    /** 物联网设备告警通知（温度过高 / 门未关），点击回到 App */
+    @android.annotation.SuppressLint("MissingPermission")
+    fun notifyDeviceAlert(context: Context, title: String, text: String) {
+        if (!canNotify(context)) return
+
+        val intent = context.packageManager.getLaunchIntentForPackage(context.packageName)
+        val pendingIntent = PendingIntent.getActivity(
+            context, 1, intent,
+            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+        )
+
+        val notification = NotificationCompat.Builder(context, DEVICE_CHANNEL_ID)
+            .setSmallIcon(R.drawable.ic_nav_device)
+            .setContentTitle(title)
+            .setContentText(text)
+            .setStyle(NotificationCompat.BigTextStyle().bigText(text))
+            .setPriority(NotificationCompat.PRIORITY_HIGH)
+            .setAutoCancel(true)
+            .setContentIntent(pendingIntent)
+            .build()
+
+        NotificationManagerCompat.from(context).notify(DEVICE_NOTIFICATION_ID, notification)
     }
 }

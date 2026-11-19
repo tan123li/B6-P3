@@ -56,4 +56,7 @@ dependencies {
 
     // DataStore（用于记录种子菜谱版本号）
     implementation("androidx.datastore:datastore-preferences:1.1.1")
+
+    // MQTT 客户端（物联网设备接入）
+    implementation("org.eclipse.paho:org.eclipse.paho.client.mqttv3:1.2.5")
 }

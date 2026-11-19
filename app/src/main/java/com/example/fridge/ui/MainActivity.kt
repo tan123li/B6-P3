@@ -9,6 +9,7 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.fragment.app.Fragment
 import com.example.fridge.R
 import com.example.fridge.databinding.ActivityMainBinding
+import com.example.fridge.ui.device.DeviceFragment
 import com.example.fridge.ui.inventory.InventoryFragment
 import com.example.fridge.ui.nutrition.NutritionFragment
 import com.example.fridge.ui.recipes.RecipesFragment
@@ -46,6 +47,7 @@ class MainActivity : AppCompatActivity() {
                 R.id.nav_recommend -> switchTo(RecommendFragment())
                 R.id.nav_recipes -> switchTo(RecipesFragment())
                 R.id.nav_report -> switchTo(NutritionFragment())
+                R.id.nav_device -> switchTo(DeviceFragment())
             }
             true
         }

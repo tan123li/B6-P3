@@ -3,6 +3,7 @@ package com.example.fridge
 import android.app.Application
 import com.example.fridge.data.FridgeRepository
 import com.example.fridge.data.db.AppDatabase
+import com.example.fridge.iot.FridgeMqttManager
 import com.example.fridge.notify.NotificationHelper
 import com.example.fridge.notify.ReminderScheduler
 import kotlinx.coroutines.CoroutineScope
@@ -17,6 +18,9 @@ class FridgeApp : Application() {
     val repository: FridgeRepository by lazy {
         FridgeRepository(AppDatabase.get(this), this)
     }
+
+    /** 物联网 MQTT 连接管理，整个 App 共用一个实例 */
+    val mqtt: FridgeMqttManager by lazy { FridgeMqttManager(this) }
 
     override fun onCreate() {
         super.onCreate()

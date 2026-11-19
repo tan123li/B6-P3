@@ -7,6 +7,7 @@
     <string name="nav_recommend">推荐</string>
     <string name="nav_recipes">菜谱</string>
     <string name="nav_report">周报</string>
+    <string name="nav_device">设备</string>
     <string name="recipes_empty">菜谱库还是空的，点右下角 + 添加你的第一道菜</string>
     <string name="hint_search_recipe">🔍 搜索菜名或食材（如：番茄）</string>
     <string name="search_no_result">没有匹配「%1$s」的结果</string>
@@ -90,4 +91,43 @@
     <string name="nutrition_balanced">🎉 本周三大类营养都吃到了，继续保持！</string>
     <string name="nutrition_recent">最近吃了</string>
     <string name="nutrition_count">%1$s：%2$d 餐</string>
+
+    <!-- 物联网设备页 -->
+    <string name="device_title">智能冰箱 · 物联网接入</string>
+    <string name="device_subtitle">通过 MQTT 接收冰箱上报的温度、湿度与门磁数据，并可远程下发控制指令</string>
+    <string name="device_status_idle">未连接</string>
+    <string name="device_status_connecting">连接中…</string>
+    <string name="device_status_connected">已连接</string>
+    <string name="device_status_failed">连接失败：%1$s</string>
+    <string name="device_connect">连接设备</string>
+    <string name="device_disconnect">断开连接</string>
+    <string name="device_loopback">本地回环演示（消息不出手机，课堂无网络也能跑通）</string>
+    <string name="hint_broker_host">Broker 地址</string>
+    <string name="hint_broker_port">端口</string>
+    <string name="hint_device_id">设备编号</string>
+    <string name="device_sensor_title">实时传感器数据</string>
+    <string name="device_temp_label">冷藏温度</string>
+    <string name="device_temp_value">%1$s°C</string>
+    <string name="device_humidity">湿度 %1$d%%</string>
+    <string name="device_door_open">门磁：打开</string>
+    <string name="device_door_closed">门磁：关闭</string>
+    <string name="device_mode">运行模式：%1$s</string>
+    <string name="device_updated">最后上报：%1$s</string>
+    <string name="device_no_data">暂无数据，连接设备后就会实时显示</string>
+    <string name="device_control_title">远程控制</string>
+    <string name="device_cmd_cool">制冷</string>
+    <string name="device_cmd_eco">节能</string>
+    <string name="device_cmd_defrost">除霜</string>
+    <string name="device_sim_title">设备模拟器</string>
+    <string name="device_sim_desc">手机模拟冰箱，每 2 秒向 Broker 上报一次数据；开启后控制指令会由模拟设备执行并回传</string>
+    <string name="device_sim_switch">模拟设备上报</string>
+    <string name="device_log_title">消息日志</string>
+    <string name="device_log_clear">清空</string>
+    <string name="device_log_empty">暂无消息</string>
+    <string name="device_need_connect">请先连接设备</string>
+    <string name="device_alert_channel">设备告警</string>
+    <string name="device_alert_temp_title">冰箱温度过高</string>
+    <string name="device_alert_temp_text">当前 %1$s°C，建议检查门是否关严或制冷是否正常</string>
+    <string name="device_alert_door_title">冰箱门未关</string>
+    <string name="device_alert_door_text">冰箱门已持续打开超过 1 分钟，请及时关门</string>
 </resources>

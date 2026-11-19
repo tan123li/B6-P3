@@ -4,6 +4,10 @@
     <!-- Android 13+ 需要动态申请通知权限，用户拒绝后 App 内用横幅降级展示 -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 
+    <!-- 物联网：通过 MQTT 连接智能冰箱设备 -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+
     <application
         android:name=".FridgeApp"
         android:allowBackup="true"
