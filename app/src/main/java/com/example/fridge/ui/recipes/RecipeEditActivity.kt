@@ -1,6 +1,8 @@
 package com.example.fridge.ui.recipes
 
+import android.content.Context
 import android.os.Bundle
+import android.view.inputmethod.InputMethodManager
 import android.widget.ArrayAdapter
 import androidx.activity.viewModels
 import androidx.appcompat.app.AlertDialog
@@ -38,13 +40,34 @@ class RecipeEditActivity : AppCompatActivity() {
         if (editingId != 0L) {
             title = getString(R.string.recipe_edit_title_edit)
             loadExisting(editingId)
-            // 编辑模式显示删除按钮
             binding.btnSave.text = getString(R.string.save)
         } else {
             title = getString(R.string.recipe_edit_title_add)
         }
 
-        binding.btnSave.setOnClickListener { save() }
+        binding.btnSave.setOnClickListener {
+            hideKeyboard()
+            save()
+        }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        // 进入页面自动聚焦第一个输入框 + 弹键盘
+        runCatching {
+            binding.inputName.requestFocus()
+            binding.inputName.postDelayed({
+                val imm = getSystemService(Context.INPUT_METHOD_SERVICE) as InputMethodManager
+                imm.showSoftInput(binding.inputName, InputMethodManager.SHOW_IMPLICIT)
+            }, 100)
+        }
+    }
+
+    private fun hideKeyboard() {
+        runCatching {
+            val imm = getSystemService(Context.INPUT_METHOD_SERVICE) as InputMethodManager
+            currentFocus?.let { imm.hideSoftInputFromWindow(it.windowToken, 0) }
+        }
     }
 
     private fun setupMealTypeSpinner() {

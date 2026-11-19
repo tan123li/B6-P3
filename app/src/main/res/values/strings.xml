@@ -16,7 +16,6 @@
     <string name="inventory_empty">冰箱里还没有食材，点右下角 + 添加吧</string>
     <string name="loading">加载中…</string>
     <string name="add_ingredient">添加食材</string>
-    <string name="check_now">立即检查临期食材</string>
     <string name="banner_expired">已过期 %1$d 个</string>
     <string name="banner_soon">临期 %1$d 个</string>
     <string name="banner_ok">食材都很新鲜</string>

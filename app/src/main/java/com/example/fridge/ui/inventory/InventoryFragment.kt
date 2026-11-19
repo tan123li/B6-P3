@@ -48,12 +48,6 @@ class InventoryFragment : Fragment() {
             startActivity(Intent(requireContext(), IngredientEditActivity::class.java))
         }
 
-        // 手动触发一次后台临期检查（会走 WorkManager → 发通知）
-        binding.btnCheckNow.setOnClickListener {
-            viewModel.checkExpiryNow()
-            Snackbar.make(binding.root, "已开始检查，稍后留意通知栏", Snackbar.LENGTH_SHORT).show()
-        }
-
         observeData()
     }
 

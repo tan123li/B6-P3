@@ -13,7 +13,6 @@ import com.example.fridge.logic.NutritionAnalyzer
 import com.example.fridge.logic.NutritionReport
 import com.example.fridge.logic.RecipeRecommender
 import com.example.fridge.logic.RecommendResult
-import com.example.fridge.notify.ReminderScheduler
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -115,10 +114,5 @@ class FridgeViewModel(app: Application) : AndroidViewModel(app) {
 
     fun consumeError() {
         error.value = null
-    }
-
-    /** 手动触发一次临期检查（演示"立即检查"按钮用） */
-    fun checkExpiryNow() {
-        ReminderScheduler.checkNow(getApplication())
     }
 }

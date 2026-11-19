@@ -9,6 +9,7 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.fragment.app.Fragment
 import com.example.fridge.R
 import com.example.fridge.databinding.ActivityMainBinding
+import com.example.fridge.notify.ReminderScheduler
 import com.example.fridge.ui.device.DeviceFragment
 import com.example.fridge.ui.inventory.InventoryFragment
 import com.example.fridge.ui.nutrition.NutritionFragment
@@ -53,6 +54,12 @@ class MainActivity : AppCompatActivity() {
         }
 
         maybeRequestNotificationPermission()
+    }
+
+    override fun onStart() {
+        super.onStart()
+        // 每次进入应用自动跑一次临期检测（走 WorkManager 发通知）
+        ReminderScheduler.checkNow(this)
     }
 
     private fun switchTo(fragment: Fragment) {
