@@ -59,7 +59,7 @@ class FridgeMqttManager(private val context: Context) {
     private var simTemperature = 4.2
     private var simHumidity = 55
     private var simDoorOpen = false
-    private var simMode = "制冷"
+    private var simMode = MODE_COOL
 
     private var doorOpenedAt: Long? = null
     private val lastAlertAt = mutableMapOf<String, Long>()
@@ -222,10 +222,21 @@ class FridgeMqttManager(private val context: Context) {
     }
 
     private fun publishSimulatedFrame(target: MqttTransport) {
-        simTemperature += Random.nextDouble(-0.25, 0.25) + if (simDoorOpen) 0.12 else 0.0
-        simTemperature = simTemperature.coerceIn(2.0, 9.5)
+        // 简化热力学模型：温度始终向当前模式的目标温度靠拢，门开时冷气流失、温度快速上升
+        val targetTemperature = when (simMode) {
+            MODE_ECO -> ECO_TEMPERATURE
+            MODE_DEFROST -> DEFROST_TEMPERATURE
+            else -> COOL_TEMPERATURE
+        }
+        val drift = if (simDoorOpen) {
+            0.12
+        } else {
+            (targetTemperature - simTemperature) * 0.15
+        }
+        // 叠加小幅噪声，模拟真实传感器的抖动
+        simTemperature = (simTemperature + drift + Random.nextDouble(-0.06, 0.06))
+            .coerceIn(2.0, 9.5)
         simHumidity = (simHumidity + Random.nextInt(-2, 3)).coerceIn(35, 75)
-        if (Random.nextInt(100) < 4) simDoorOpen = !simDoorOpen
 
         val frame = FridgeTelemetry(
             temperature = simTemperature,
@@ -242,13 +253,13 @@ class FridgeMqttManager(private val context: Context) {
         val cmd = runCatching { JSONObject(payload).optString("cmd") }.getOrNull().orEmpty()
         if (cmd.isBlank()) return
         when (cmd.uppercase(Locale.US)) {
-            CMD_COOL -> simMode = "制冷"
-            CMD_ECO -> simMode = "节能"
+            CMD_COOL -> simMode = MODE_COOL
+            CMD_ECO -> simMode = MODE_ECO
             CMD_DEFROST -> {
-                simMode = "除霜"
+                simMode = MODE_DEFROST
                 scope.launch {
                     delay(15_000)
-                    if (simMode == "除霜") simMode = "制冷"
+                    if (simMode == MODE_DEFROST) simMode = MODE_COOL
                 }
             }
             else -> return
@@ -288,6 +299,14 @@ class FridgeMqttManager(private val context: Context) {
         const val CMD_COOL = "COOL"
         const val CMD_ECO = "ECO"
         const val CMD_DEFROST = "DEFROST"
+
+        // 模拟设备的运行模式与各模式的目标温度
+        private const val MODE_COOL = "制冷"
+        private const val MODE_ECO = "节能"
+        private const val MODE_DEFROST = "除霜"
+        private const val COOL_TEMPERATURE = 4.0
+        private const val ECO_TEMPERATURE = 6.0
+        private const val DEFROST_TEMPERATURE = 8.5
 
         private const val KEY_LOOPBACK = "loopback"
         private const val KEY_HOST = "host"
