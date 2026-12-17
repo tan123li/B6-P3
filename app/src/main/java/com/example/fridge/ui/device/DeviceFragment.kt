@@ -87,6 +87,11 @@ class DeviceFragment : Fragment() {
         binding.switchSimulate.setOnCheckedChangeListener { _, checked ->
             if (checked != manager.simulating.value) manager.setSimulating(checked)
         }
+
+        // 手动模拟门磁：开门后温度会上升，持续 60 秒触发告警
+        binding.switchSimDoor.setOnCheckedChangeListener { _, checked ->
+            if (checked != manager.simulatedDoorOpen.value) manager.setSimulatedDoorOpen(checked)
+        }
     }
 
     private fun observeState() {
@@ -99,6 +104,15 @@ class DeviceFragment : Fragment() {
                     manager.simulating.collect { running ->
                         if (binding.switchSimulate.isChecked != running) {
                             binding.switchSimulate.isChecked = running
+                        }
+                        // 只有模拟上报运行时才允许操作门磁
+                        binding.switchSimDoor.isEnabled = running
+                    }
+                }
+                launch {
+                    manager.simulatedDoorOpen.collect { open ->
+                        if (binding.switchSimDoor.isChecked != open) {
+                            binding.switchSimDoor.isChecked = open
                         }
                     }
                 }

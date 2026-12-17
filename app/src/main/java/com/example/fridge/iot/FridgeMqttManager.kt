@@ -55,6 +55,11 @@ class FridgeMqttManager(private val context: Context) {
     private val _simulating = MutableStateFlow(false)
     val simulating: StateFlow<Boolean> = _simulating.asStateFlow()
 
+    private val _simulatedDoorOpen = MutableStateFlow(false)
+
+    /** 模拟设备当前的门磁状态，供界面同步开关位置 */
+    val simulatedDoorOpen: StateFlow<Boolean> = _simulatedDoorOpen.asStateFlow()
+
     // 模拟设备自身的运行状态
     private var simTemperature = 4.2
     private var simHumidity = 55
@@ -161,6 +166,14 @@ class FridgeMqttManager(private val context: Context) {
 
     fun clearLogs() {
         _logs.value = emptyList()
+    }
+
+    /** 手动模拟冰箱门开合：开门时冷气流失，温度会随之上升 */
+    fun setSimulatedDoorOpen(open: Boolean) {
+        if (simDoorOpen == open) return
+        simDoorOpen = open
+        _simulatedDoorOpen.value = open
+        log(if (open) "设备门磁：打开" else "设备门磁：关闭")
     }
 
     // ---------------- 内部实现 ----------------
@@ -277,6 +290,11 @@ class FridgeMqttManager(private val context: Context) {
         simulatorJob?.cancel()
         simulatorJob = null
         _simulating.value = false
+        // 停止上报后门磁回到关闭状态，避免下次连接时残留「开门」
+        simDoorOpen = false
+        _simulatedDoorOpen.value = false
+        // 门磁复位后同步清掉开门计时，避免下次开门立刻误报
+        doorOpenedAt = null
         if (notify && wasRunning) log("模拟设备已停止上报")
     }
 

@@ -118,8 +118,9 @@
     <string name="device_cmd_eco">节能</string>
     <string name="device_cmd_defrost">除霜</string>
     <string name="device_sim_title">设备模拟器</string>
-    <string name="device_sim_desc">手机模拟冰箱，每 2 秒向 Broker 上报一次数据；开启后控制指令会由模拟设备执行并回传</string>
+    <string name="device_sim_desc">手机模拟冰箱，每 2 秒向 Broker 上报一次数据；开启后控制指令会由模拟设备执行并回传，门磁可手动模拟开门</string>
     <string name="device_sim_switch">模拟设备上报</string>
+    <string name="device_sim_door">手动模拟开门</string>
     <string name="device_log_title">消息日志</string>
     <string name="device_log_clear">清空</string>
     <string name="device_log_empty">暂无消息</string>
